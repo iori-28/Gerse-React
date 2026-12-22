@@ -1,6 +1,6 @@
 # GameVerse Storefront
 
-**Live link:** pending deployment
+**Live link:** https://gameverse-react-alpha.vercel.app/
 
 A responsive game store built with React 19, Vite 8 and Tailwind CSS v4. Visitors can browse 20 family-friendly games, filter them by genre, price and age, save favourites, fill a bag and go through a simulated checkout. No account is needed and no payment is ever taken.
 

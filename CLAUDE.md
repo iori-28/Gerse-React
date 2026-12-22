@@ -4,7 +4,7 @@
 Internship test for **Funtasya World (PT Digital Leap Technologies)**, role **Web Developer** (full-time).
 - Applicant: **Rio Rasyha Syadzily**
 - Course material: **"React, Game Store UI · Part 1 & Part 2"** (`Master the Art of React js: Game Store Ecommerce Website`, DStudio Technology, `youtube.com/watch?v=JKuofETX0GM`)
-- Repo: `iori-28/Gerse-React`, hosted on Vercel once deployed
+- Repo: `iori-28/Gerse-React`, live at https://gameverse-react-alpha.vercel.app/
 
 All three repos form one cohesive product, **GameVerse**:
 
@@ -153,9 +153,9 @@ public/
 - [x] `Library` (saved and owned) and `Bag` (quantity, savings, demo checkout)
 - [x] `GameDetail` and `NotFound`
 - [x] Loading skeletons, transitions, responsive check at `375 / 768 / 1280 / 1440 px`
+- [x] Deploy to Vercel and put the live link in the README
 
 **Open**
-- [ ] Deploy to Vercel and put the live link in the README
 - [ ] Link to the live landing page (`VITE_LANDING_URL`)
 - [ ] Connect `VITE_API_URL` if the Laravel API is ever hosted
 
