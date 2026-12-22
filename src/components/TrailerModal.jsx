@@ -25,23 +25,25 @@ export default function TrailerModal({ game, onClose }) {
           className="aspect-video w-full"
         />
       ) : (
-        <div className="relative">
-          <GameCover game={game} className="w-full opacity-25" />
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center">
+        <>
+          <GameCover game={game} className="w-full" />
+          <div className="flex flex-wrap items-center gap-4 p-5">
             {trailer ? (
-              <a href={trailer.linkUrl} target="_blank" rel="noopener noreferrer" className={`${ghostButton} bg-canvas`}>
+              <a href={trailer.linkUrl} target="_blank" rel="noopener noreferrer" className={ghostButton}>
                 <ExternalLink className="size-5" aria-hidden="true" />
                 Watch on {trailer.host}
               </a>
             ) : (
               <>
-                <Film className="size-10 text-primary" strokeWidth={1.5} aria-hidden="true" />
-                <p className="font-display text-xl font-bold">No trailer published yet</p>
-                <p className="hidden text-slate-200 sm:block">The store page has the full description in the meantime.</p>
+                <Film className="size-8 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-lg font-bold">No trailer yet</p>
+                  <p className="mt-1 text-slate-300">This is a fictional demo game, so here is its cover art instead.</p>
+                </div>
               </>
             )}
           </div>
-        </div>
+        </>
       )}
     </Modal>
   )
