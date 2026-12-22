@@ -55,8 +55,9 @@ export default function HeroSlider({ games }) {
         Slide {active + 1} of {count}: {games[active].title}
       </p>
 
+      {/* touch-pan-y: without it the browser may read a swipe to the right as "go back". */}
       <div
-        className="grid lg:perspective-distant"
+        className="grid touch-pan-y lg:perspective-distant"
         onTouchStart={(event) => (touchStart.current = event.touches[0].clientX)}
         onTouchEnd={handleTouchEnd}
       >
