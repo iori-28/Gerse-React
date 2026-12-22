@@ -10,7 +10,7 @@ GameVerse has three parts:
 | --- | --- |
 | [Gerse-Laravel](https://github.com/iori-28/Gerse-Laravel) | Admin back office and JSON API |
 | **Gerse-React** (this one) | Customer storefront |
-| [Gerse-Tailwind](https://github.com/iori-28/Gerse-Tailwind) | Marketing landing page |
+| [Gerse-Tailwind](https://github.com/iori-28/Gerse-Tailwind) | Marketing landing page, live at https://gameverse-tailwind.netlify.app/ |
 
 ![Home page on desktop](docs/home-desktop.png)
 
