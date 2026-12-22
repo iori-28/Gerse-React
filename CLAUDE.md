@@ -3,32 +3,26 @@
 ## What this is
 Internship test for **Funtasya World (PT Digital Leap Technologies)**, role **Web Developer** (full-time).
 - Applicant: **Rio Rasyha Syadzily**
-- Portal: `academy.funtasyaworld.com/status` (Step 3: Tes Kemampuan)
-- Deadline: **Thu 24 Dec 2026, 19.04 WIB** (target submit: **15.00 WIB**)
 - Course material: **"React, Game Store UI · Part 1 & Part 2"** (`Master the Art of React js: Game Store Ecommerce Website`, DStudio Technology, `youtube.com/watch?v=JKuofETX0GM`)
-- Submission: **live Vercel (or Netlify) URL** + public GitHub repo (`iori-28/Gerse-React`). Form can only be sent **once**, all links must work publicly without login/permission prompts.
+- Repo: `iori-28/Gerse-React`, hosted on Vercel once deployed
 
 All three repos form one cohesive product, **GameVerse**:
 
-| Repo                        | Role                                | Submission                            |
+| Repo                        | Role                                | Where                                 |
 | --------------------------- | ----------------------------------- | ------------------------------------- |
 | Gerse-Laravel               | Admin back office (CRUD) + JSON API | Public GitHub repo                    |
 | **Gerse-React (this repo)** | Customer storefront                 | Live Vercel URL + repo                |
 | Gerse-Tailwind              | Marketing landing page              | Live Netlify URL + public GitHub repo |
 
-Reviewers score two things: full parity with Part 1 & Part 2 features/UI, and overall craft ("semakin bagus karya, semakin besar peluang diterima").
-
-## How to help Rio (ship mode + interview-ready)
-- The deadline is tight: **write clean, working component code directly** instead of pausing for every line, so the storefront ships early and polished.
-- After each section/feature, give a short recap (3–5 lines): **what changed, why it was built that way, and what to check in the browser** so Rio can explain every piece in Step 4 (**Wawancara**).
+## Working rules
 - Translate course patterns (CRA + Tailwind v3) into this modern stack (Vite 8 + React 19 + Tailwind v4) — never downgrade tools.
 - Commands are for **Windows PowerShell/cmd** in `C:\laragon\www\gerse\gerse-react`.
-- Quality bar: no AI slop (no gratuitous purple/pink neon gradients, no emojis for UI icons, no lorem ipsum), crisp SVG icons (`lucide-react`), family-friendly catalog, accessible controls, smooth micro-interactions, responsive at `375 / 768 / 1280 / 1440 px`.
+- Quality bar: no purple/pink neon gradients, no emojis for UI icons, no lorem ipsum, crisp SVG icons (`lucide-react`), family-friendly catalog, accessible controls, smooth micro-interactions, responsive at `375 / 768 / 1280 / 1440 px`.
 
 ## Stack (verified)
 - **React 19**, **Vite 8** (`@vitejs/plugin-react`), **ESLint 10**
 - **Tailwind CSS v4** via `@tailwindcss/vite` (`src/index.css` starts with `@import "tailwindcss";`)
-- Packages to install: `react-router-dom`, `lucide-react`
+- Packages: `react-router-dom`, `lucide-react`
 
 ## Commands
 ```powershell
@@ -108,7 +102,7 @@ src/
   data/        games.js           (20 family-friendly GameVerse games, local fallback)
   lib/         format.js          (formatPrice, getDiscountedPrice), api.js (API-first + fallback)
 public/
-  images/games/  (local optimized .webp/.jpg covers — NEVER rely on fragile hotlinked URLs)
+  images/games/  (20 original SVG covers, local; never hotlink)
 ```
 
 ## Shared Game Data Contract (matches `gerse-laravel` `GameResource`)
@@ -126,7 +120,7 @@ public/
   final_price: 105000,
   final_price_label: "Rp 105.000",
   rating: 4.7,
-  cover_image_url: "/images/games/skyward-kart.webp",
+  cover_image_url: "/images/games/skyward-kart.svg",
   trailer_url: null,
   description: "...",
   is_featured: true
@@ -151,19 +145,19 @@ public/
 **Done**
 - [x] Vite 8 + React 19 + Tailwind v4 scaffold, clean push to `iori-28/Gerse-React`
 
-**Core (match Part 1 & Part 2 UI & features)**
-- [ ] Install `react-router-dom` and `lucide-react`, load Google Fonts + `@theme` tokens
-- [ ] Shared data (`games.js` + `api.js` + `format.js`) & curated local cover images
-- [ ] App shell: `SideMenu` (responsive drawer) + `Header` (live counters) + `StoreContext` (`localStorage`)
-- [ ] `Home`: perspective `HeroSlider` + `TrailerModal` + `GAMES ON PROMOTION` 4-col grid
-- [ ] `Categories`: live search, genre/age/promo filters, sort, empty state
-- [ ] `Library` (wishlist + owned), `Bag` (quantity, savings summary, demo checkout modal)
-- [ ] `GameDetail` (`/games/:slug`) + `NotFound` (`*`)
-- [ ] Loading skeletons, hover/transition polish, responsive verification (`375 / 768 / 1280 / 1440 px`)
+- [x] `react-router-dom`, `lucide-react`, Google Fonts and `@theme` tokens
+- [x] Shared data (`games.js`, `api.js`, `format.js`) and local covers
+- [x] App shell: `SideMenu` drawer, `Header` counters, `StoreContext` with `localStorage`
+- [x] `Home`: `HeroSlider`, `TrailerModal`, promotion grid
+- [x] `Categories`: search, genre, age and promo filters, sort, empty state
+- [x] `Library` (saved and owned) and `Bag` (quantity, savings, demo checkout)
+- [x] `GameDetail` and `NotFound`
+- [x] Loading skeletons, transitions, responsive check at `375 / 768 / 1280 / 1440 px`
 
-**Stretch**
-- [ ] Connect `VITE_API_URL` to deployed Laravel API (if live by Thu morning)
-- [ ] Cross-link to live `Gerse-Tailwind` landing page
+**Open**
+- [ ] Deploy to Vercel and put the live link in the README
+- [ ] Link to the live landing page (`VITE_LANDING_URL`)
+- [ ] Connect `VITE_API_URL` if the Laravel API is ever hosted
 
 ## Deploy (Vercel)
 1. Import `iori-28/Gerse-React` → preset **Vite** → Deploy early and redeploy on pushes to `main`.
@@ -174,8 +168,7 @@ public/
 3. Optional: add `VITE_API_URL` in Vercel → Settings → Environment Variables, then redeploy.
 4. Test the live URL in **incognito** and on a **phone** (including hard-refreshing an inner route).
 
-## Before submitting
-- `npm run build` and `npm run lint` pass with zero errors.
-- No broken images, no console errors, no dead links, no lorem ipsum.
-- README includes: live Vercel link at the top, desktop + mobile screenshots, tech stack, "Modernized from the course" (Vite 8, React 19, Tailwind v4), "Beyond the tutorial" list, local run instructions.
-- Live link works publicly without login, tested before the single-chance submission.
+## Release checks
+- `npm run build`, `npm run lint` and `npm test` pass with zero errors.
+- No broken images, console errors, dead links or lorem ipsum.
+- The live link opens in incognito and on a phone, including a hard refresh on an inner page.
